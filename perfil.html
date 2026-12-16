@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Panel de perfil de TECHNO STORE: información personal y compras realizadas.">
+    <title>Mi perfil | TECHNO STORE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/paginas.css">
+</head>
+
+<body>
+
+    <div class="barra-superior">
+        Tecnología, innovación y calidad en un solo lugar · Envíos a todo el Perú
+    </div>
+
+    <header class="header">
+        <div class="contenedor header-contenido">
+
+            <a href="index.html" class="logo">
+                TECHNO<span>STORE</span>
+            </a>
+
+            <form class="buscador" action="productos.html" method="get" role="search">
+                <input type="search" name="q" id="busqueda" placeholder="Buscar productos tecnológicos..." aria-label="Buscar productos">
+                <button type="submit" id="btnBuscar">Buscar</button>
+            </form>
+
+            <div class="acciones">
+                <a href="perfil.html" data-cuenta>Mi perfil</a>
+                <a href="admin.html" data-admin class="btn-admin oculto">Administrador</a>
+                <a href="carrito.html" class="carrito">
+                    🛒 Carrito <span id="contador-carrito">0</span>
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <nav class="navegacion">
+        <div class="contenedor nav-contenido">
+            <a href="index.html">Inicio</a>
+            <a href="productos.html">Productos</a>
+            <a href="index.html#categorias">Categorías</a>
+            <a href="index.html#ofertas" data-ofertas class="oculto">Ofertas</a>
+            <a href="contacto.html">Contacto</a>
+        </div>
+    </nav>
+
+    <main class="contenedor seccion">
+
+        <span class="subtitulo">MI PERFIL</span>
+        <div class="pagina-titulo">
+            <h1>Información personal y compras</h1>
+            <p>Revisa tus datos de cuenta y el historial de pedidos realizados.</p>
+        </div>
+
+        <section id="perfil-sin-sesion" class="perfil-card perfil-vacio oculto">
+            <h2>Inicia sesión para ver tu perfil</h2>
+            <p>Todavía no hay una sesión activa. Ingresa con tu correo y contraseña para ver tu información personal y tus compras realizadas.</p>
+            <a href="login.html" class="btn-primario">Iniciar sesión</a>
+        </section>
+
+        <div id="perfil-contenido" class="perfil-layout oculto">
+
+            <aside class="perfil-card perfil-datos" aria-label="Información personal">
+                <div class="perfil-avatar" id="perfil-iniciales">U</div>
+                <h2 id="perfil-nombre">Usuario</h2>
+                <span class="etiqueta-tabla" id="perfil-rol">Cliente</span>
+
+                <dl class="datos-personales">
+                    <div>
+                        <dt>Nombre</dt>
+                        <dd id="perfil-dato-nombre">—</dd>
+                    </div>
+                    <div>
+                        <dt>Correo electrónico</dt>
+                        <dd id="perfil-dato-email">—</dd>
+                    </div>
+                    <div>
+                        <dt>Tipo de cuenta</dt>
+                        <dd id="perfil-dato-tipo">Cliente</dd>
+                    </div>
+                </dl>
+
+                <div class="perfil-stats">
+                    <div>
+                        <strong id="perfil-total-compras">0</strong>
+                        <span>Compras</span>
+                    </div>
+                    <div>
+                        <strong id="perfil-total-gastado">S/ 0.00</strong>
+                        <span>Total gastado</span>
+                    </div>
+                </div>
+
+                <div class="perfil-acciones">
+                    <a href="admin.html" id="btn-panel-perfil" class="btn-primario btn-bloque oculto">Ir al panel de administración</a>
+                    <a href="productos.html" class="btn-secundario btn-bloque">Seguir comprando</a>
+                    <button type="button" id="btn-cerrar-perfil" class="btn-secundario btn-bloque">Cerrar sesión</button>
+                </div>
+            </aside>
+
+            <section class="perfil-card perfil-compras" aria-label="Compras realizadas">
+                <h2>Compras realizadas</h2>
+                <p id="perfil-resumen-compras">Cargando tus compras...</p>
+                <div id="lista-compras-perfil" class="lista-compras"></div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="contenedor footer-contenido">
+
+            <div>
+                <a href="index.html" class="logo">
+                    TECHNO<span>STORE</span>
+                </a>
+                <p>Tu tienda de tecnología y máquinas especializadas.</p>
+            </div>
+
+            <div>
+                <h3>Información</h3>
+                <a href="contacto.html">Contáctanos</a>
+                <a href="productos.html">Catálogo</a>
+                <a href="index.html#ofertas" data-ofertas class="oculto">Ofertas</a>
+            </div>
+
+            <div>
+                <h3>Mi tienda</h3>
+                <a href="perfil.html">Mi perfil</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 TECHNO STORE. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/productos.js"></script>
+    <script src="js/carrito.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", async function () {
+            const TS = window.TechnoStore;
+
+            function leerSesion() {
+                try {
+                    return JSON.parse(localStorage.getItem("usuarioTechno") || "null");
+                } catch (error) {
+                    return null;
+                }
+            }
+
+            function escapar(valor) {
+                if (TS) return TS.escapar(valor);
+                return String(valor === null || valor === undefined ? "" : valor);
+            }
+
+            function dinero(valor) {
+                if (TS) return TS.formatoPrecio(valor);
+                return "S/ " + Number(valor || 0).toFixed(2);
+            }
+
+            function formatearFecha(fecha) {
+                const valor = new Date(fecha);
+                if (isNaN(valor.getTime())) return String(fecha || "—");
+                return valor.toLocaleString("es-PE", {
+                    day: "2-digit",
+                    month: "2-digit",
+                    year: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit"
+                });
+            }
+
+            function claseEstado(estado) {
+                if (estado === "Entregado") return "estado-disponible";
+                if (estado === "Cancelado") return "estado-agotado";
+                if (estado === "Enviado") return "etiqueta-tabla";
+                return "estado-bajo";
+            }
+
+            function iniciales(nombre) {
+                return String(nombre || "Usuario").trim().split(/\s+/).slice(0, 2)
+                    .map(function (parte) { return parte.charAt(0); }).join("").toUpperCase() || "U";
+            }
+
+            async function cargarComprasDelUsuario(email) {
+                let remotas = [];
+
+                if (window.TechnoAPI) {
+                    try {
+                        if (await window.TechnoAPI.disponible()) {
+                            remotas = await window.TechnoAPI.listarPedidos();
+                        }
+                    } catch (error) {
+                        console.warn("No se pudieron cargar las compras desde MySQL.", error);
+                    }
+                }
+
+                const locales = TS ? TS.leerJSON(TS.CLAVE_PEDIDOS, []) : [];
+                const porId = new Map();
+
+                (Array.isArray(remotas) ? remotas : []).concat(Array.isArray(locales) ? locales : [])
+                    .forEach(function (pedido) {
+                        const clave = String((pedido && (pedido.id || pedido.codigo)) || "");
+                        if (clave && !porId.has(clave)) porId.set(clave, pedido);
+                    });
+
+                return Array.from(porId.values())
+                    .filter(function (pedido) {
+                        const correoPedido = pedido.cliente && pedido.cliente.email
+                            ? String(pedido.cliente.email).toLowerCase()
+                            : "";
+                        return correoPedido === email;
+                    })
+                    .sort(function (a, b) {
+                        return new Date(b.fecha || 0) - new Date(a.fecha || 0);
+                    });
+            }
+
+            const sesion = leerSesion();
+            const sinSesion = document.getElementById("perfil-sin-sesion");
+            const contenido = document.getElementById("perfil-contenido");
+
+            if (!sesion || !sesion.email) {
+                sinSesion.classList.remove("oculto");
+                return;
+            }
+
+            const nombre = String(sesion.nombre || "Usuario").trim() || "Usuario";
+            const email = String(sesion.email).trim().toLowerCase();
+            const esAdministrador = sesion.rol === "admin" && email === "brayan@gmail.com";
+            const tipoCuenta = esAdministrador ? "Administrador" : "Cliente";
+
+            document.getElementById("perfil-iniciales").textContent = iniciales(nombre);
+            document.getElementById("perfil-nombre").textContent = nombre;
+            document.getElementById("perfil-rol").textContent = tipoCuenta;
+            document.getElementById("perfil-dato-nombre").textContent = nombre;
+            document.getElementById("perfil-dato-email").textContent = email;
+            document.getElementById("perfil-dato-tipo").textContent = tipoCuenta;
+            document.getElementById("btn-panel-perfil").classList.toggle("oculto", !esAdministrador);
+
+            contenido.classList.remove("oculto");
+
+            document.getElementById("btn-cerrar-perfil").addEventListener("click", function () {
+                localStorage.removeItem("usuarioTechno");
+                window.location.href = "login.html";
+            });
+
+            const compras = await cargarComprasDelUsuario(email);
+            const validas = compras.filter(function (pedido) { return pedido.estado !== "Cancelado"; });
+            const totalGastado = validas.reduce(function (total, pedido) {
+                return total + Number(pedido.total || 0);
+            }, 0);
+
+            document.getElementById("perfil-total-compras").textContent = compras.length;
+            document.getElementById("perfil-total-gastado").textContent = dinero(totalGastado);
+            document.getElementById("perfil-resumen-compras").textContent = compras.length === 1
+                ? "Tienes 1 compra registrada."
+                : "Tienes " + compras.length + " compras registradas.";
+
+            const lista = document.getElementById("lista-compras-perfil");
+
+            if (!compras.length) {
+                lista.innerHTML =
+                    '<div class="perfil-vacio">' +
+                    "<p>Aún no realizaste compras.</p>" +
+                    '<a href="productos.html" class="btn-primario">Ver productos</a>' +
+                    "</div>";
+                return;
+            }
+
+            lista.innerHTML = compras.map(function (pedido) {
+                const estado = pedido.estado || "Pendiente";
+                const direccion = pedido.direccion || {};
+                const entrega = [direccion.distrito, direccion.ciudad].filter(Boolean).join(", ");
+                const items = (pedido.items || []).map(function (item) {
+                    const precio = Number(item.precio || 0);
+                    const cantidad = Number(item.cantidad || 0);
+                    return "<li><span>" + escapar(item.nombre || "Producto") + "</span>" +
+                        "<strong>" + cantidad + " × " + dinero(precio) + "</strong></li>";
+                }).join("");
+
+                return '<article class="compra-card">' +
+                    '<div class="compra-encabezado">' +
+                    "<div><strong>" + escapar(pedido.id || pedido.codigo || "Pedido") + "</strong>" +
+                    "<small>" + formatearFecha(pedido.fecha) + "</small></div>" +
+                    '<span class="estado-badge ' + claseEstado(estado) + '">' + escapar(estado) + "</span>" +
+                    "</div>" +
+                    '<ul class="compra-items">' + (items || "<li>Sin detalle</li>") + "</ul>" +
+                    '<div class="compra-pie">' +
+                    "<span>Pago: " + escapar(pedido.pago || "—") + "</span>" +
+                    "<strong>Total: " + dinero(pedido.total) + "</strong>" +
+                    "</div>" +
+                    (entrega ? '<small class="compra-entrega">Entrega: ' + escapar(entrega) + "</small>" : "") +
+                    "</article>";
+            }).join("");
+        });
+    </script>
+
+</body>
+</html>

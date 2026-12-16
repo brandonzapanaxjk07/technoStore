@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TECHNO STORE: tienda online de computadoras, laptops, máquinas industriales y equipos tecnológicos.">
+    <title>TECHNO STORE | Tecnología para todos</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/paginas.css">
+</head>
+
+<body>
+
+    <div class="barra-superior">
+        Tecnología, innovación y calidad en un solo lugar · Envíos a todo el Perú
+    </div>
+
+    <header class="header">
+        <div class="contenedor header-contenido">
+
+            <a href="index.html" class="logo">
+                TECHNO<span>STORE</span>
+            </a>
+
+            <form class="buscador" action="productos.html" method="get" role="search">
+                <input type="search" name="q" id="busqueda" placeholder="Buscar productos tecnológicos..." aria-label="Buscar productos">
+                <button type="submit" id="btnBuscar">Buscar</button>
+            </form>
+
+            <div class="acciones">
+                <a href="perfil.html" data-cuenta>Mi perfil</a>
+                <a href="admin.html" data-admin class="btn-admin oculto">Administrador</a>
+                <a href="carrito.html" class="carrito">
+                    🛒 Carrito <span id="contador-carrito">0</span>
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <nav class="navegacion">
+        <div class="contenedor nav-contenido">
+            <a href="index.html" class="activo" aria-current="page">Inicio</a>
+            <a href="productos.html">Productos</a>
+            <a href="#categorias">Categorías</a>
+            <a href="#ofertas" data-ofertas class="oculto">Ofertas</a>
+            <a href="contacto.html">Contacto</a>
+        </div>
+    </nav>
+
+    <main>
+
+        <section class="banner">
+            <div class="contenedor banner-contenido">
+                <div>
+                    <span class="etiqueta">BIENVENIDO A TECHNO STORE</span>
+                    <h1>LA TECNOLOGÍA<br>QUE IMPULSA TU FUTURO</h1>
+                    <p>
+                        Encuentra computadoras, laptops, máquinas industriales
+                        y equipos tecnológicos al mejor precio.
+                    </p>
+                    <a href="productos.html" class="btn-principal">EXPLORAR PRODUCTOS</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="contenedor seccion" id="categorias">
+
+            <div class="titulo-seccion">
+                <div>
+                    <span class="subtitulo">ENCUENTRA LO QUE NECESITAS</span>
+                    <h2>Nuestras categorías</h2>
+                </div>
+                <a href="productos.html" class="ver-mas">Ver catálogo →</a>
+            </div>
+
+            <div class="categorias-grid">
+
+                <a href="productos.html?categoria=Laptops" class="categoria">
+                    <span>💻</span>
+                    <h3>Laptops</h3>
+                    <p>Equipos portátiles</p>
+                </a>
+
+                <a href="productos.html?categoria=Computadoras" class="categoria">
+                    <span>🖥️</span>
+                    <h3>Computadoras</h3>
+                    <p>PC y estaciones de trabajo</p>
+                </a>
+
+                <a href="productos.html?categoria=Monitores" class="categoria">
+                    <span>📺</span>
+                    <h3>Monitores</h3>
+                    <p>Pantallas para todo uso</p>
+                </a>
+
+                <a href="productos.html?categoria=M%C3%A1quinas%20industriales" class="categoria">
+                    <span>🏭</span>
+                    <h3>Máquinas industriales</h3>
+                    <p>Equipos especializados</p>
+                </a>
+
+                <a href="productos.html?categoria=Componentes" class="categoria">
+                    <span>⚙️</span>
+                    <h3>Componentes</h3>
+                    <p>Hardware y repuestos</p>
+                </a>
+
+                <a href="productos.html?categoria=Impresoras" class="categoria">
+                    <span>🖨️</span>
+                    <h3>Impresoras</h3>
+                    <p>Impresión y escaneo</p>
+                </a>
+
+                <a href="productos.html?categoria=Accesorios" class="categoria">
+                    <span>🎧</span>
+                    <h3>Accesorios</h3>
+                    <p>Complementos tecnológicos</p>
+                </a>
+
+                <a href="productos.html?categoria=Redes" class="categoria">
+                    <span>📶</span>
+                    <h3>Redes</h3>
+                    <p>Conectividad y routers</p>
+                </a>
+
+            </div>
+        </section>
+
+        <section class="seccion productos-seccion" id="productos">
+            <div class="contenedor">
+
+                <div class="titulo-seccion">
+                    <div>
+                        <span class="subtitulo">CALIDAD Y TECNOLOGÍA</span>
+                        <h2>Productos destacados</h2>
+                    </div>
+                    <a href="productos.html" class="ver-mas">Ver todos →</a>
+                </div>
+
+                <div class="productos-grid" id="lista-productos">
+                    <!-- Los productos se cargan desde js/carrito.js -->
+                </div>
+
+            </div>
+        </section>
+
+        <section class="seccion productos-seccion" id="nuevos">
+            <div class="contenedor">
+
+                <div class="titulo-seccion">
+                    <div>
+                        <span class="subtitulo">RECIÉN LLEGADOS</span>
+                        <h2>Productos nuevos</h2>
+                    </div>
+                    <a href="productos.html" class="ver-mas">Ver todos →</a>
+                </div>
+
+                <div class="productos-grid" id="lista-nuevos">
+                    <!-- Los productos nuevos se cargan desde js/carrito.js -->
+                </div>
+
+            </div>
+        </section>
+
+        <section class="contenedor seccion oculto" id="ofertas" data-ofertas>
+
+            <div class="titulo-seccion">
+                <div>
+                    <span class="subtitulo">PRECIOS ESPECIALES</span>
+                    <h2>Ofertas de la semana</h2>
+                </div>
+                <a href="productos.html" class="ver-mas">Ver catálogo →</a>
+            </div>
+
+            <div class="productos-grid" id="lista-ofertas">
+                <!-- Las ofertas se cargan desde js/carrito.js -->
+            </div>
+
+        </section>
+
+        <section class="oferta">
+            <div class="contenedor oferta-contenido">
+                <div>
+                    <span class="etiqueta">TECHNO STORE</span>
+                    <h2>INNOVA, CREA Y CONECTA</h2>
+                    <p>Encuentra las herramientas tecnológicas que necesitas.</p>
+                </div>
+                <a href="productos.html" class="btn-principal">COMPRAR AHORA</a>
+            </div>
+        </section>
+
+        <section class="contenedor beneficios">
+
+            <div>
+                <span>🚚</span>
+                <h3>Envíos</h3>
+                <p>Opciones de entrega para tus compras.</p>
+            </div>
+
+            <div>
+                <span>🔒</span>
+                <h3>Compra segura</h3>
+                <p>Protección de tus datos y pedidos.</p>
+            </div>
+
+            <div>
+                <span>🛠️</span>
+                <h3>Soporte técnico</h3>
+                <p>Atención y asesoramiento.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="contenedor footer-contenido">
+
+            <div>
+                <a href="index.html" class="logo">
+                    TECHNO<span>STORE</span>
+                </a>
+                <p>Tu tienda de tecnología y máquinas especializadas.</p>
+            </div>
+
+            <div>
+                <h3>Información</h3>
+                <a href="contacto.html">Contáctanos</a>
+                <a href="productos.html">Catálogo</a>
+                <a href="#ofertas" data-ofertas class="oculto">Ofertas</a>
+            </div>
+
+            <div>
+                <h3>Mi tienda</h3>
+                <a href="login.html">Iniciar sesión</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 TECHNO STORE. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+
+    <script src="js/productos.js"></script>
+    <script src="js/carrito.js"></script>
+
+</body>
+</html>

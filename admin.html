@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Panel de administración de TECHNO STORE.">
+    <title>Administrador | TECHNO STORE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/paginas.css">
+</head>
+
+<body>
+
+    <div class="barra-superior">
+        Tecnología, innovación y calidad en un solo lugar · Envíos a todo el Perú
+    </div>
+
+    <header class="header">
+        <div class="contenedor header-contenido">
+
+            <a href="index.html" class="logo">
+                TECHNO<span>STORE</span>
+            </a>
+
+            <form class="buscador" action="productos.html" method="get" role="search">
+                <input type="search" name="q" id="busqueda" placeholder="Buscar productos tecnológicos..." aria-label="Buscar productos">
+                <button type="submit" id="btnBuscar">Buscar</button>
+            </form>
+
+            <div class="acciones">
+                <a href="perfil.html" data-cuenta>Mi perfil</a>
+                <a href="admin.html" data-admin class="btn-admin oculto" aria-current="page">Administrador</a>
+                <a href="carrito.html" class="carrito">
+                    🛒 Carrito <span id="contador-carrito">0</span>
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <nav class="navegacion">
+        <div class="contenedor nav-contenido">
+            <a href="index.html">Inicio</a>
+            <a href="productos.html">Productos</a>
+            <a href="index.html#categorias">Categorías</a>
+            <a href="index.html#ofertas" data-ofertas class="oculto">Ofertas</a>
+            <a href="contacto.html">Contacto</a>
+        </div>
+    </nav>
+
+    <main class="contenedor seccion">
+
+        <div class="admin-encabezado">
+            <div>
+                <span class="subtitulo">PANEL DE CONTROL</span>
+                <h1>Administración</h1>
+            </div>
+            <a href="index.html" class="btn-secundario">Ver tienda</a>
+        </div>
+
+        <div class="admin-stats" id="admin-stats">
+            <!-- Estadísticas generadas desde js/admin.js -->
+        </div>
+
+        <div class="admin-layout">
+
+            <aside class="admin-menu">
+                <button type="button" class="activo" data-seccion="productos">📦 Productos</button>
+                <button type="button" data-seccion="categorias">🏷️ Categorías</button>
+                <button type="button" data-seccion="inventario">📊 Inventario</button>
+                <button type="button" data-seccion="pedidos">🧾 Pedidos</button>
+                <button type="button" data-seccion="clientes">👥 Clientes</button>
+                <button type="button" data-seccion="reportes">📈 Reportes</button>
+            </aside>
+
+            <div class="admin-contenido">
+
+                <!-- ================= PRODUCTOS ================= -->
+                <section class="admin-seccion activo" id="seccion-productos">
+                    <div class="admin-barra">
+                        <div>
+                            <h2>Gestión de productos</h2>
+                            <p class="seccion-descripcion">Crea, edita y elimina productos del catálogo.</p>
+                        </div>
+                        <button type="button" id="btn-nuevo-producto" class="btn-primario">+ Nuevo producto</button>
+                    </div>
+
+                    <div class="tabla-scroll">
+                        <table class="tabla-admin">
+                            <thead>
+                                <tr>
+                                    <th>Imagen</th>
+                                    <th>Producto</th>
+                                    <th>Precio</th>
+                                    <th>Stock</th>
+                                    <th>Nuevo</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-productos">
+                                <!-- Productos generados desde js/admin.js -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <form id="form-producto" class="form-admin oculto">
+                        <h3 id="form-producto-titulo">Nuevo producto</h3>
+                        <input type="hidden" id="producto-id">
+
+                        <div class="form-grid">
+                            <div class="grupo-formulario">
+                                <label for="producto-nombre">Nombre *</label>
+                                <input type="text" id="producto-nombre" required>
+                            </div>
+
+                            <div class="grupo-formulario">
+                                <label for="producto-categoria">Categoría *</label>
+                                <select id="producto-categoria" required></select>
+                            </div>
+
+                            <div class="grupo-formulario">
+                                <label for="producto-precio">Precio (S/) *</label>
+                                <input type="number" id="producto-precio" min="0" step="0.01" required>
+                            </div>
+
+                            <div class="grupo-formulario">
+                                <label for="producto-precio-anterior">Precio anterior (S/)</label>
+                                <input type="number" id="producto-precio-anterior" min="0" step="0.01" placeholder="Opcional, para ofertas">
+                            </div>
+
+                            <div class="grupo-formulario">
+                                <label for="producto-stock">Stock</label>
+                                <input type="number" id="producto-stock" min="0" value="0">
+                            </div>
+
+                            <div class="grupo-formulario">
+                                <label for="producto-imagen">URL de imagen</label>
+                                <input type="url" id="producto-imagen" placeholder="https://...">
+                            </div>
+
+                            <div class="grupo-formulario full">
+                                <label for="producto-descripcion">Descripción</label>
+                                <textarea id="producto-descripcion" placeholder="Descripción del producto"></textarea>
+                            </div>
+
+                            <div class="grupo-formulario full">
+                                <label class="grupo-check">
+                                    <input type="checkbox" id="producto-nuevo">
+                                    <span>Marcar como producto nuevo</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="acciones-form">
+                            <button type="submit" class="btn-primario">Guardar producto</button>
+                            <button type="button" id="btn-cancelar-producto" class="btn-secundario">Cancelar</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- ================= CATEGORÍAS ================= -->
+                <section class="admin-seccion" id="seccion-categorias">
+                    <h2>Gestión de categorías</h2>
+                    <p class="seccion-descripcion">Categorías disponibles en el catálogo y cantidad de productos.</p>
+
+                    <div class="tabla-scroll">
+                        <table class="tabla-admin">
+                            <thead>
+                                <tr>
+                                    <th>Categoría</th>
+                                    <th>Productos</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-categorias">
+                                <!-- Categorías generadas desde js/admin.js -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <form id="form-categoria" class="form-admin">
+                        <h3>Agregar nueva categoría</h3>
+                        <div class="form-grid">
+                            <div class="grupo-formulario">
+                                <label for="categoria-nombre">Nombre de la categoría *</label>
+                                <input type="text" id="categoria-nombre" required>
+                            </div>
+                        </div>
+                        <div class="acciones-form">
+                            <button type="submit" class="btn-primario">Guardar categoría</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- ================= INVENTARIO ================= -->
+                <section class="admin-seccion" id="seccion-inventario">
+                    <h2>Control de inventario</h2>
+                    <p class="seccion-descripcion">Actualiza el stock directamente. El stock mínimo recomendado es 5 unidades.</p>
+
+                    <div class="tabla-scroll">
+                        <table class="tabla-admin">
+                            <thead>
+                                <tr>
+                                    <th>Producto</th>
+                                    <th>Stock actual</th>
+                                    <th>Stock mínimo</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-inventario">
+                                <!-- Inventario generado desde js/admin.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- ================= PEDIDOS ================= -->
+                <section class="admin-seccion" id="seccion-pedidos">
+                    <h2>Pedidos</h2>
+                    <p class="seccion-descripcion">Pedidos registrados desde el checkout de la tienda.</p>
+
+                    <div class="tabla-scroll">
+                        <table class="tabla-admin">
+                            <thead>
+                                <tr>
+                                    <th>ID pedido</th>
+                                    <th>Cliente</th>
+                                    <th>Fecha</th>
+                                    <th>Total</th>
+                                    <th>Estado</th>
+                                    <th>Productos</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-pedidos">
+                                <!-- Pedidos generados desde js/admin.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- ================= CLIENTES ================= -->
+                <section class="admin-seccion" id="seccion-clientes">
+                    <h2>Clientes</h2>
+                    <p class="seccion-descripcion">Clientes que realizaron pedidos en la tienda.</p>
+
+                    <div class="tabla-scroll">
+                        <table class="tabla-admin">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Email</th>
+                                    <th>Teléfono</th>
+                                    <th>Pedidos y total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-clientes">
+                                <!-- Clientes generados desde js/admin.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- ================= REPORTES ================= -->
+                <section class="admin-seccion" id="seccion-reportes">
+                    <h2>Reportes de ventas</h2>
+                    <p class="seccion-descripcion">Resumen de ventas, pedidos y productos más vendidos.</p>
+
+                    <div id="reportes-contenido">
+                        <!-- Reportes generados desde js/admin.js -->
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="contenedor footer-contenido">
+
+            <div>
+                <a href="index.html" class="logo">
+                    TECHNO<span>STORE</span>
+                </a>
+                <p>Tu tienda de tecnología y máquinas especializadas.</p>
+            </div>
+
+            <div>
+                <h3>Información</h3>
+                <a href="contacto.html">Contáctanos</a>
+                <a href="productos.html">Catálogo</a>
+                <a href="index.html#ofertas" data-ofertas class="oculto">Ofertas</a>
+            </div>
+
+            <div>
+                <h3>Mi tienda</h3>
+                <a href="login.html">Iniciar sesión</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 TECHNO STORE. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+
+    <script src="js/productos.js"></script>
+    <script src="js/carrito.js"></script>
+    <script src="js/admin.js"></script>
+
+</body>
+</html>

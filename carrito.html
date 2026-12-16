@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Carrito de compras de TECHNO STORE.">
+    <title>Carrito | TECHNO STORE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/paginas.css">
+</head>
+
+<body>
+
+    <div class="barra-superior">
+        Tecnología, innovación y calidad en un solo lugar · Envíos a todo el Perú
+    </div>
+
+    <header class="header">
+        <div class="contenedor header-contenido">
+
+            <a href="index.html" class="logo">
+                TECHNO<span>STORE</span>
+            </a>
+
+            <form class="buscador" action="productos.html" method="get" role="search">
+                <input type="search" name="q" id="busqueda" placeholder="Buscar productos tecnológicos..." aria-label="Buscar productos">
+                <button type="submit" id="btnBuscar">Buscar</button>
+            </form>
+
+            <div class="acciones">
+                <a href="perfil.html" data-cuenta>Mi perfil</a>
+                <a href="admin.html" data-admin class="btn-admin oculto">Administrador</a>
+                <a href="carrito.html" class="carrito">
+                    🛒 Carrito <span id="contador-carrito">0</span>
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <nav class="navegacion">
+        <div class="contenedor nav-contenido">
+            <a href="index.html">Inicio</a>
+            <a href="productos.html">Productos</a>
+            <a href="index.html#categorias">Categorías</a>
+            <a href="index.html#ofertas" data-ofertas class="oculto">Ofertas</a>
+            <a href="contacto.html">Contacto</a>
+        </div>
+    </nav>
+
+    <main class="contenedor seccion">
+
+        <div class="pagina-titulo">
+            <div>
+                <span class="subtitulo">TU COMPRA</span>
+                <h1>Carrito de compras</h1>
+            </div>
+            <a href="productos.html" class="btn-texto">← Seguir comprando</a>
+        </div>
+
+        <div class="carrito-layout">
+
+            <section class="carrito-lista" id="carrito-container">
+                <!-- Los productos del carrito se cargan desde js/carrito.js -->
+            </section>
+
+            <aside class="resumen-panel" id="carrito-resumen">
+                <h2>Resumen de compra</h2>
+
+                <div class="resumen-linea">
+                    <span>Productos</span>
+                    <strong id="cantidad-items">0 productos</strong>
+                </div>
+
+                <div class="resumen-linea">
+                    <span>Subtotal</span>
+                    <strong id="subtotal">S/ 0.00</strong>
+                </div>
+
+                <div class="resumen-linea">
+                    <span>Envío</span>
+                    <strong>Gratis</strong>
+                </div>
+
+                <div class="resumen-linea resumen-total">
+                    <span>Total</span>
+                    <strong id="total">S/ 0.00</strong>
+                </div>
+
+                <a href="checkout.html" class="btn-primario btn-bloque">Proceder al pago</a>
+                <button type="button" id="vaciar-carrito" class="btn-peligro btn-bloque">Vaciar carrito</button>
+
+                <p class="resumen-nota">Compra protegida · Pago seguro</p>
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="contenedor footer-contenido">
+
+            <div>
+                <a href="index.html" class="logo">
+                    TECHNO<span>STORE</span>
+                </a>
+                <p>Tu tienda de tecnología y máquinas especializadas.</p>
+            </div>
+
+            <div>
+                <h3>Información</h3>
+                <a href="contacto.html">Contáctanos</a>
+                <a href="productos.html">Catálogo</a>
+                <a href="index.html#ofertas" data-ofertas class="oculto">Ofertas</a>
+            </div>
+
+            <div>
+                <h3>Mi tienda</h3>
+                <a href="login.html">Iniciar sesión</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 TECHNO STORE. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+
+    <script src="js/productos.js"></script>
+    <script src="js/carrito.js"></script>
+
+</body>
+</html>

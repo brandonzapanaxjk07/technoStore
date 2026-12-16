@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Inicia sesión en tu cuenta de TECHNO STORE.">
+    <title>Mi cuenta | TECHNO STORE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/paginas.css">
+</head>
+
+<body>
+
+    <div class="barra-superior">
+        Tecnología, innovación y calidad en un solo lugar · Envíos a todo el Perú
+    </div>
+
+    <header class="header">
+        <div class="contenedor header-contenido">
+
+            <a href="index.html" class="logo">
+                TECHNO<span>STORE</span>
+            </a>
+
+            <form class="buscador" action="productos.html" method="get" role="search">
+                <input type="search" name="q" id="busqueda" placeholder="Buscar productos tecnológicos..." aria-label="Buscar productos">
+                <button type="submit" id="btnBuscar">Buscar</button>
+            </form>
+
+            <div class="acciones">
+                <a href="perfil.html" data-cuenta>Mi perfil</a>
+                <a href="admin.html" data-admin class="btn-admin oculto">Administrador</a>
+                <a href="carrito.html" class="carrito">
+                    🛒 Carrito <span id="contador-carrito">0</span>
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <nav class="navegacion">
+        <div class="contenedor nav-contenido">
+            <a href="index.html">Inicio</a>
+            <a href="productos.html">Productos</a>
+            <a href="index.html#categorias">Categorías</a>
+            <a href="index.html#ofertas" data-ofertas class="oculto">Ofertas</a>
+            <a href="contacto.html">Contacto</a>
+        </div>
+    </nav>
+
+    <main class="contenedor seccion">
+
+        <div class="cuenta-caja">
+            <span class="subtitulo">BIENVENIDO</span>
+            <h1>Mi cuenta</h1>
+            <p>Inicia sesión para guardar tus datos y agilizar tus compras.</p>
+
+            <form id="form-login">
+                <div class="grupo-formulario">
+                    <label for="login-nombre">Nombre completo *</label>
+                    <input type="text" id="login-nombre" required placeholder="Ej. Brandon Pérez">
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="login-email">Correo electrónico *</label>
+                    <input type="email" id="login-email" required placeholder="correo@ejemplo.com">
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="login-password">Contraseña *</label>
+                    <input type="password" id="login-password" required placeholder="••••••••">
+                </div>
+
+                <button type="submit" class="btn-primario btn-bloque">Iniciar sesión</button>
+                <button type="button" id="btn-registro" class="btn-secundario btn-bloque">Crear cuenta</button>
+                <a href="admin.html" id="btn-panel" class="btn-secundario btn-bloque oculto">Ir al panel de administración</a>
+                <button type="button" id="btn-cerrar-sesion" class="btn-secundario btn-bloque oculto">Cerrar sesión</button>
+            </form>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="contenedor footer-contenido">
+
+            <div>
+                <a href="index.html" class="logo">
+                    TECHNO<span>STORE</span>
+                </a>
+                <p>Tu tienda de tecnología y máquinas especializadas.</p>
+            </div>
+
+            <div>
+                <h3>Información</h3>
+                <a href="contacto.html">Contáctanos</a>
+                <a href="productos.html">Catálogo</a>
+                <a href="index.html#ofertas" data-ofertas class="oculto">Ofertas</a>
+            </div>
+
+            <div>
+                <h3>Mi tienda</h3>
+                <a href="login.html">Iniciar sesión</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 TECHNO STORE. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+
+    <script src="js/productos.js"></script>
+    <script src="js/carrito.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const formulario = document.getElementById("form-login");
+            const nombre = document.getElementById("login-nombre");
+            const email = document.getElementById("login-email");
+            const password = document.getElementById("login-password");
+            const botonRegistro = document.getElementById("btn-registro");
+            const botonPanel = document.getElementById("btn-panel");
+            const botonCerrar = document.getElementById("btn-cerrar-sesion");
+
+            function esAdministrador(usuario) {
+                return Boolean(usuario) && usuario.rol === "admin" &&
+                    String(usuario.email || "").toLowerCase() === "brayan@gmail.com";
+            }
+
+            function actualizarBotonPanel(usuario) {
+                if (botonPanel) {
+                    botonPanel.classList.toggle("oculto", !esAdministrador(usuario));
+                }
+            }
+
+            const sesion = JSON.parse(localStorage.getItem("usuarioTechno") || "null");
+            if (sesion) {
+                nombre.value = sesion.nombre || "";
+                email.value = sesion.email || "";
+                botonCerrar.classList.remove("oculto");
+                actualizarBotonPanel(sesion);
+            }
+
+            if (new URLSearchParams(window.location.search).get("acceso") === "admin" && !esAdministrador(sesion)) {
+                mostrarAviso("Inicia sesión con la cuenta de administrador para entrar al panel.", "error");
+            }
+
+            function guardarSesion(usuario) {
+                localStorage.setItem("usuarioTechno", JSON.stringify(usuario));
+                botonCerrar.classList.remove("oculto");
+                actualizarBotonPanel(usuario);
+                mostrarAviso(
+                    esAdministrador(usuario) ? "Sesión iniciada como administrador." : "Sesión iniciada. ¡Bienvenido!",
+                    "exito"
+                );
+                setTimeout(function () {
+                    window.location.href = esAdministrador(usuario) ? "admin.html" : "index.html";
+                }, 900);
+            }
+
+            async function autenticar(modo) {
+                const nombreValor = nombre.value.trim();
+                const emailValor = email.value.trim();
+                const passwordValor = password.value;
+
+                if (!nombreValor || !emailValor || !passwordValor) {
+                    mostrarAviso("Completa nombre, correo y contraseña.", "error");
+                    return;
+                }
+
+                const usuario = { nombre: nombreValor, email: emailValor };
+
+                if (window.TechnoAPI) {
+                    try {
+                        const enLinea = await window.TechnoAPI.disponible();
+                        if (enLinea) {
+                            const cuenta = modo === "registro"
+                                ? await window.TechnoAPI.registro(nombreValor, emailValor, passwordValor)
+                                : await window.TechnoAPI.login(emailValor, passwordValor);
+
+                            usuario.nombre = cuenta.nombre;
+                            usuario.email = cuenta.email;
+                            usuario.rol = cuenta.rol;
+                        }
+                    } catch (error) {
+                        mostrarAviso(error.message || "No se pudo iniciar sesión.", "error");
+                        return;
+                    }
+                }
+
+                guardarSesion(usuario);
+            }
+
+            formulario.addEventListener("submit", function (evento) {
+                evento.preventDefault();
+                autenticar("login");
+            });
+
+            if (botonRegistro) {
+                botonRegistro.addEventListener("click", function () {
+                    autenticar("registro");
+                });
+            }
+
+            botonCerrar.addEventListener("click", function () {
+                localStorage.removeItem("usuarioTechno");
+                mostrarAviso("Sesión cerrada.", "exito");
+                setTimeout(function () {
+                    window.location.reload();
+                }, 700);
+            });
+        });
+    </script>
+
+</body>
+</html>

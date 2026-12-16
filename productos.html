@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Catálogo completo de productos tecnológicos de TECHNO STORE.">
+    <title>Productos | TECHNO STORE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/paginas.css">
+</head>
+
+<body>
+
+    <div class="barra-superior">
+        Tecnología, innovación y calidad en un solo lugar · Envíos a todo el Perú
+    </div>
+
+    <header class="header">
+        <div class="contenedor header-contenido">
+
+            <a href="index.html" class="logo">
+                TECHNO<span>STORE</span>
+            </a>
+
+            <form class="buscador" action="productos.html" method="get" role="search">
+                <input type="search" name="q" id="busqueda" placeholder="Buscar productos tecnológicos..." aria-label="Buscar productos">
+                <button type="submit" id="btnBuscar">Buscar</button>
+            </form>
+
+            <div class="acciones">
+                <a href="perfil.html" data-cuenta>Mi perfil</a>
+                <a href="admin.html" data-admin class="btn-admin oculto">Administrador</a>
+                <a href="carrito.html" class="carrito">
+                    🛒 Carrito <span id="contador-carrito">0</span>
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <nav class="navegacion">
+        <div class="contenedor nav-contenido">
+            <a href="index.html">Inicio</a>
+            <a href="productos.html" class="activo" aria-current="page">Productos</a>
+            <a href="index.html#categorias">Categorías</a>
+            <a href="index.html#ofertas" data-ofertas class="oculto">Ofertas</a>
+            <a href="contacto.html">Contacto</a>
+        </div>
+    </nav>
+
+    <main>
+
+        <section class="pagina-encabezado">
+            <div class="contenedor">
+                <span class="subtitulo">CATÁLOGO COMPLETO</span>
+                <h1>Todos nuestros productos</h1>
+                <p>Laptops, computadoras, monitores, componentes, impresoras y equipos industriales. Usa el buscador y los filtros para encontrar lo que necesitas.</p>
+            </div>
+        </section>
+
+        <section class="contenedor seccion">
+            <div class="layout-catalogo">
+
+                <aside class="filtros-panel">
+                    <div class="filtros-cabecera">
+                        <h2>Filtros</h2>
+                        <button type="button" id="limpiar-filtros" class="btn-texto">Limpiar</button>
+                    </div>
+
+                    <div class="filtro-grupo">
+                        <h3>Categorías</h3>
+                        <div id="filtro-categorias" class="filtro-opciones">
+                            <!-- Se carga desde js/carrito.js -->
+                        </div>
+                    </div>
+
+                    <div class="filtro-grupo">
+                        <h3>Disponibilidad</h3>
+                        <div id="filtro-disponibilidad" class="filtro-opciones">
+                            <!-- Se carga desde js/carrito.js -->
+                        </div>
+                    </div>
+
+                    <div class="filtro-grupo">
+                        <h3>Ordenar por</h3>
+                        <div id="filtro-orden" class="filtro-opciones">
+                            <!-- Se carga desde js/carrito.js -->
+                        </div>
+                    </div>
+                </aside>
+
+                <div class="catalogo-contenido">
+                    <div class="catalogo-barra">
+                        <p id="resultado-conteo">0 productos</p>
+                        <a href="carrito.html" class="btn-secundario">🛒 Ver carrito</a>
+                    </div>
+
+                    <div class="productos-grid" id="catalogo-productos">
+                        <!-- Se carga desde js/carrito.js -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="contenedor footer-contenido">
+
+            <div>
+                <a href="index.html" class="logo">
+                    TECHNO<span>STORE</span>
+                </a>
+                <p>Tu tienda de tecnología y máquinas especializadas.</p>
+            </div>
+
+            <div>
+                <h3>Información</h3>
+                <a href="contacto.html">Contáctanos</a>
+                <a href="productos.html">Catálogo</a>
+                <a href="index.html#ofertas" data-ofertas class="oculto">Ofertas</a>
+            </div>
+
+            <div>
+                <h3>Mi tienda</h3>
+                <a href="login.html">Iniciar sesión</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 TECHNO STORE. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+
+    <script src="js/productos.js"></script>
+    <script src="js/carrito.js"></script>
+
+</body>
+</html>

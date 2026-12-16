@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contacta con TECHNO STORE: soporte, ventas y consultas.">
+    <title>Contacto | TECHNO STORE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/paginas.css">
+</head>
+
+<body>
+
+    <div class="barra-superior">
+        Tecnología, innovación y calidad en un solo lugar · Envíos a todo el Perú
+    </div>
+
+    <header class="header">
+        <div class="contenedor header-contenido">
+
+            <a href="index.html" class="logo">
+                TECHNO<span>STORE</span>
+            </a>
+
+            <form class="buscador" action="productos.html" method="get" role="search">
+                <input type="search" name="q" id="busqueda" placeholder="Buscar productos tecnológicos..." aria-label="Buscar productos">
+                <button type="submit" id="btnBuscar">Buscar</button>
+            </form>
+
+            <div class="acciones">
+                <a href="perfil.html" data-cuenta>Mi perfil</a>
+                <a href="admin.html" data-admin class="btn-admin oculto">Administrador</a>
+                <a href="carrito.html" class="carrito">
+                    🛒 Carrito <span id="contador-carrito">0</span>
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <nav class="navegacion">
+        <div class="contenedor nav-contenido">
+            <a href="index.html">Inicio</a>
+            <a href="productos.html">Productos</a>
+            <a href="index.html#categorias">Categorías</a>
+            <a href="index.html#ofertas" data-ofertas class="oculto">Ofertas</a>
+            <a href="contacto.html" class="activo" aria-current="page">Contacto</a>
+        </div>
+    </nav>
+
+    <main>
+
+        <section class="pagina-encabezado">
+            <div class="contenedor">
+                <span class="subtitulo">ESTAMOS PARA AYUDARTE</span>
+                <h1>Contáctanos</h1>
+                <p>Consultas sobre productos, pedidos, envíos o soporte técnico. Escríbenos y te responderemos lo antes posible.</p>
+            </div>
+        </section>
+
+        <section class="contenedor seccion">
+            <div class="contacto-grid">
+
+                <form class="form-seccion" id="form-contacto">
+                    <h2>Envíanos un mensaje</h2>
+
+                    <div class="form-grid">
+                        <div class="grupo-formulario">
+                            <label for="contacto-nombre">Nombre *</label>
+                            <input type="text" id="contacto-nombre" required>
+                        </div>
+                        <div class="grupo-formulario">
+                            <label for="contacto-email">Correo electrónico *</label>
+                            <input type="email" id="contacto-email" required>
+                        </div>
+                        <div class="grupo-formulario full">
+                            <label for="contacto-asunto">Asunto</label>
+                            <input type="text" id="contacto-asunto" placeholder="Consulta, pedido, soporte...">
+                        </div>
+                        <div class="grupo-formulario full">
+                            <label for="contacto-mensaje">Mensaje *</label>
+                            <textarea id="contacto-mensaje" required placeholder="Escribe tu consulta"></textarea>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 16px;">
+                        <button type="submit" class="btn-primario">Enviar mensaje</button>
+                    </div>
+                </form>
+
+                <aside class="contacto-info">
+                    <div class="contacto-card">
+                        <span>📞</span>
+                        <div>
+                            <h3>Teléfono</h3>
+                            <p>+51 999 999 999<br>Lunes a sábado, 9:00 a 18:00</p>
+                        </div>
+                    </div>
+
+                    <div class="contacto-card">
+                        <span>✉️</span>
+                        <div>
+                            <h3>Correo</h3>
+                            <p>ventas@technostore.pe<br>soporte@technostore.pe</p>
+                        </div>
+                    </div>
+
+                    <div class="contacto-card">
+                        <span>📍</span>
+                        <div>
+                            <h3>Tienda</h3>
+                            <p>Av. Tecnología 123<br>Lima, Perú</p>
+                        </div>
+                    </div>
+
+                    <div class="contacto-card">
+                        <span>🚚</span>
+                        <div>
+                            <h3>Envíos</h3>
+                            <p>Envío gratuito a todo el Perú en compras seleccionadas.</p>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="contenedor footer-contenido">
+
+            <div>
+                <a href="index.html" class="logo">
+                    TECHNO<span>STORE</span>
+                </a>
+                <p>Tu tienda de tecnología y máquinas especializadas.</p>
+            </div>
+
+            <div>
+                <h3>Información</h3>
+                <a href="contacto.html">Contáctanos</a>
+                <a href="productos.html">Catálogo</a>
+                <a href="index.html#ofertas" data-ofertas class="oculto">Ofertas</a>
+            </div>
+
+            <div>
+                <h3>Mi tienda</h3>
+                <a href="login.html">Iniciar sesión</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 TECHNO STORE. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+
+    <script src="js/productos.js"></script>
+    <script src="js/carrito.js"></script>
+    <script>
+        document.getElementById("form-contacto").addEventListener("submit", async function (evento) {
+            evento.preventDefault();
+
+            const formulario = evento.target;
+            const datos = {
+                nombre: document.getElementById("contacto-nombre").value.trim(),
+                email: document.getElementById("contacto-email").value.trim(),
+                asunto: document.getElementById("contacto-asunto").value.trim(),
+                mensaje: document.getElementById("contacto-mensaje").value.trim()
+            };
+
+            if (window.TechnoAPI) {
+                try {
+                    const enLinea = await window.TechnoAPI.disponible();
+                    if (enLinea) {
+                        await window.TechnoAPI.enviarContacto(datos);
+                    }
+                } catch (error) {
+                    mostrarAviso(error.message || "No se pudo enviar el mensaje.", "error");
+                    return;
+                }
+            }
+
+            mostrarAviso("Mensaje enviado. Te responderemos pronto.", "exito");
+            formulario.reset();
+        });
+    </script>
+
+</body>
+</html>

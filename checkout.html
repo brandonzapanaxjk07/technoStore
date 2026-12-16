@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Finaliza tu compra en TECHNO STORE.">
+    <title>Compras | TECHNO STORE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/paginas.css">
+</head>
+
+<body>
+
+    <div class="barra-superior">
+        Tecnología, innovación y calidad en un solo lugar · Envíos a todo el Perú
+    </div>
+
+    <header class="header">
+        <div class="contenedor header-contenido">
+
+            <a href="index.html" class="logo">
+                TECHNO<span>STORE</span>
+            </a>
+
+            <form class="buscador" action="productos.html" method="get" role="search">
+                <input type="search" name="q" id="busqueda" placeholder="Buscar productos tecnológicos..." aria-label="Buscar productos">
+                <button type="submit" id="btnBuscar">Buscar</button>
+            </form>
+
+            <div class="acciones">
+                <a href="perfil.html" data-cuenta>Mi perfil</a>
+                <a href="admin.html" data-admin class="btn-admin oculto">Administrador</a>
+                <a href="carrito.html" class="carrito">
+                    🛒 Carrito <span id="contador-carrito">0</span>
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <nav class="navegacion">
+        <div class="contenedor nav-contenido">
+            <a href="index.html">Inicio</a>
+            <a href="productos.html">Productos</a>
+            <a href="index.html#categorias">Categorías</a>
+            <a href="index.html#ofertas" data-ofertas class="oculto">Ofertas</a>
+            <a href="contacto.html">Contacto</a>
+        </div>
+    </nav>
+
+    <main class="contenedor seccion">
+
+        <div class="pagina-titulo">
+            <div>
+                <span class="subtitulo">FINALIZA TU COMPRA</span>
+                <h1>Checkout</h1>
+            </div>
+            <a href="carrito.html" class="btn-texto">← Volver al carrito</a>
+        </div>
+
+        <div class="vacio oculto" id="checkout-vacio">
+            <span>🛒</span>
+            <h3>No hay productos para comprar</h3>
+            <p>Agrega productos al carrito antes de confirmar un pedido.</p>
+            <a href="productos.html" class="btn-primario">Explorar productos</a>
+        </div>
+
+        <div class="confirmacion oculto" id="confirmacion-pedido">
+            <!-- Confirmación generada desde js/carrito.js -->
+        </div>
+
+        <div class="checkout-layout" id="checkout-contenido">
+
+            <form class="checkout-form" id="checkout-form">
+
+                <section class="form-seccion">
+                    <h2>1. Datos del comprador</h2>
+                    <div class="form-grid">
+                        <div class="grupo-formulario">
+                            <label for="nombre">Nombre completo *</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Ej. Brandon Pérez" required>
+                        </div>
+                        <div class="grupo-formulario">
+                            <label for="email">Correo electrónico *</label>
+                            <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" required>
+                        </div>
+                        <div class="grupo-formulario">
+                            <label for="telefono">Teléfono</label>
+                            <input type="tel" id="telefono" name="telefono" placeholder="+51 999 999 999">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="form-seccion">
+                    <h2>2. Dirección de entrega</h2>
+                    <div class="form-grid">
+                        <div class="grupo-formulario">
+                            <label for="calle">Calle y número *</label>
+                            <input type="text" id="calle" name="calle" placeholder="Av. Ejemplo 123" required>
+                        </div>
+                        <div class="grupo-formulario">
+                            <label for="distrito">Distrito / Barrio</label>
+                            <input type="text" id="distrito" name="distrito" placeholder="Distrito">
+                        </div>
+                        <div class="grupo-formulario">
+                            <label for="ciudad">Ciudad *</label>
+                            <input type="text" id="ciudad" name="ciudad" placeholder="Ciudad" required>
+                        </div>
+                        <div class="grupo-formulario">
+                            <label for="referencia">Referencia</label>
+                            <input type="text" id="referencia" name="referencia" placeholder="Entre calles, número de casa...">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="form-seccion">
+                    <h2>3. Método de pago</h2>
+                    <div class="metodos-pago">
+                        <label class="metodo">
+                            <input type="radio" name="pago" value="Tarjeta de crédito" required>
+                            <span>💳 Tarjeta de crédito</span>
+                        </label>
+                        <label class="metodo">
+                            <input type="radio" name="pago" value="Tarjeta de débito">
+                            <span>💳 Tarjeta de débito</span>
+                        </label>
+                        <label class="metodo">
+                            <input type="radio" name="pago" value="Yape / Plin">
+                            <span>📱 Yape / Plin</span>
+                        </label>
+                        <label class="metodo">
+                            <input type="radio" name="pago" value="Transferencia bancaria">
+                            <span>🏦 Transferencia bancaria</span>
+                        </label>
+                        <label class="metodo">
+                            <input type="radio" name="pago" value="Pago contra entrega">
+                            <span>🚚 Pago contra entrega</span>
+                        </label>
+                    </div>
+                </section>
+
+                <button type="submit" class="btn-primario btn-bloque">Confirmar pedido</button>
+            </form>
+
+            <aside class="resumen-panel" id="checkout-resumen-panel">
+                <h2>Tu pedido</h2>
+
+                <div id="checkout-resumen" class="checkout-resumen">
+                    <!-- Resumen generado desde js/carrito.js -->
+                </div>
+
+                <div class="resumen-linea">
+                    <span>Envío</span>
+                    <strong>Gratis</strong>
+                </div>
+
+                <div class="resumen-linea resumen-total">
+                    <span>Total</span>
+                    <strong id="checkout-total">S/ 0.00</strong>
+                </div>
+
+                <p class="resumen-nota">Envío gratuito a todo el Perú · Compra protegida</p>
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="contenedor footer-contenido">
+
+            <div>
+                <a href="index.html" class="logo">
+                    TECHNO<span>STORE</span>
+                </a>
+                <p>Tu tienda de tecnología y máquinas especializadas.</p>
+            </div>
+
+            <div>
+                <h3>Información</h3>
+                <a href="contacto.html">Contáctanos</a>
+                <a href="productos.html">Catálogo</a>
+                <a href="index.html#ofertas" data-ofertas class="oculto">Ofertas</a>
+            </div>
+
+            <div>
+                <h3>Mi tienda</h3>
+                <a href="login.html">Iniciar sesión</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 TECHNO STORE. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+
+    <script src="js/productos.js"></script>
+    <script src="js/carrito.js"></script>
+
+</body>
+</html>
