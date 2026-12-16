@@ -22,6 +22,14 @@ document.addEventListener("DOMContentLoaded", async function () {
         return;
     }
 
+    // Mostrar botón de administrador si el usuario es admin
+    if (esAdministrador) {
+        const btnAdmin = document.querySelector(".btn-admin");
+        if (btnAdmin) {
+            btnAdmin.classList.remove("oculto");
+        }
+    }
+
     const $ = function (selector) { return document.querySelector(selector); };
     const $$ = function (selector) { return Array.from(document.querySelectorAll(selector)); };
 
